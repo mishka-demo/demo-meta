@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mishka-release-management/mishka/main/schemas/mishka.schema.json
+version: 1
+release:
+  owners:
+    - "@BlaiseMoses01"
+environments:
+  - name: uat
+    gates:
+      - type: signoff
+        approvers:
+          - "@BlaiseMoses01"
+  - name: prod
+    gates:
+      - type: signoff
+        approvers:
+          - "@BlaiseMoses01"
+repos:
+  - name: api
+    repo: mishka-demo/demo-api
+    source: develop
+    target: main
+    deploy:
+      workflow: deploy.yml
+      inputs:
+        environment: "{environment}"
+  - name: web
+    repo: mishka-demo/demo-web
+    source: develop
+    target: main
+    deploy:
+      workflow: deploy.yml
+      inputs:
+        environment: "{environment}"
+  - name: worker
+    repo: mishka-demo/demo-worker
+    source: develop
+    target: main
+    deploy:
+      workflow: deploy.yml
+      inputs:
+        environment: "{environment}"
+deploy_order:
+  - api
+  - - web
+    - worker
