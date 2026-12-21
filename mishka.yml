@@ -3,6 +3,7 @@ version: 1
 release:
   owners:
     - "@BlaiseMoses01"
+  bot: mishka-mishka-demo[bot]
 environments:
   - name: uat
     gates:
